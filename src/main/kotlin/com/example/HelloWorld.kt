@@ -14,7 +14,10 @@ import org.http4k.server.asServer
 val app: HttpHandler = routes(
     "/ping" bind GET to {
         Response(OK).body("pong")
-    }
+    },
+    "/pong" bind GET to {
+        Response(OK).body("ping")
+    },
 )
 
 fun main() {
