@@ -2,7 +2,7 @@ package com.example
 
 import org.http4k.client.JavaHttpClient
 import org.http4k.core.HttpHandler
-import org.http4k.core.Method.GET
+import org.http4k.core.Method
 import org.http4k.core.Request
 import org.http4k.core.Response
 import org.http4k.core.then
@@ -13,7 +13,10 @@ fun main() {
 
     val printingClient: HttpHandler = PrintResponse().then(client)
 
-    val response: Response = printingClient(Request(GET, "http://localhost:9000/ping"))
+    val response: Response = printingClient(Request(Method.POST, "http://localhost:9000/rsvp").body("""{
+        "name": "Mickey Mouse",
+        "foodChoice": "salmon"
+    }""".trimMargin()))
 
     println(response.bodyString())
 }
