@@ -11,6 +11,8 @@ import org.http4k.core.then
 import org.http4k.filter.DebuggingFilters.PrintRequest
 import org.http4k.format.Jackson
 import org.http4k.format.Jackson.auto
+import org.http4k.lens.Query
+import org.http4k.lens.string
 import org.http4k.routing.bind
 import org.http4k.routing.routes
 import org.http4k.server.SunHttp
@@ -33,6 +35,11 @@ val app: HttpHandler = routes(
         val rsvpRequest = rsvpRequestLens(it)
 
         Response(CREATED).body(rsvpRequest.name + ": " + rsvpRequest.foodChoice.uppercase())
+    },
+    "/invited" bind GET to {
+        val name = Query.string().required("name")(it)
+
+        Response(OK).body((name == "Mickey Mouse").toString())
     },
 )
 

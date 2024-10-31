@@ -35,4 +35,20 @@ class HelloWorldTest {
             equalTo(Response(CREATED).body("Mickey Mouse: BEEF")),
         )
     }
+
+    @Test
+    fun `respond true for a person who is on the list`() {
+        assertThat(
+            app(Request(GET, "/invited?name=Mickey+Mouse")),
+            equalTo(Response(OK).body("true")),
+        )
+    }
+
+    @Test
+    fun `respond false for a person who is on the list`() {
+        assertThat(
+            app(Request(GET, "/invited?name=Donald+Duck")),
+            equalTo(Response(OK).body("false")),
+        )
+    }
 }
