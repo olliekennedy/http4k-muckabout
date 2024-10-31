@@ -10,6 +10,8 @@ import org.http4k.core.Status.Companion.CREATED
 import org.http4k.core.Status.Companion.OK
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.params.ParameterizedTest
+import org.junit.jupiter.params.provider.ValueSource
 
 class HelloWorldTest {
 
@@ -36,18 +38,20 @@ class HelloWorldTest {
         )
     }
 
-    @Test
-    fun `respond true for a person who is on the list`() {
+    @ParameterizedTest
+    @ValueSource(strings = ["Mickey Mouse", "Minnie Mouse", "Daffy Duck"])
+    fun `respond true for people who are on the list`(name: String) {
         assertThat(
-            app(Request(GET, "/invited?name=Mickey+Mouse")),
+            app(Request(GET, "/invited?name=${name.replace(" ", "+")}")),
             equalTo(Response(OK).body("true")),
         )
     }
 
-    @Test
-    fun `respond false for a person who is on the list`() {
+    @ParameterizedTest
+    @ValueSource(strings = ["Thor", "Loki", "Anakin Skywalker"])
+    fun `respond false for a person who is on the list`(name: String) {
         assertThat(
-            app(Request(GET, "/invited?name=Donald+Duck")),
+            app(Request(GET, "/invited?name=${name.replace(" ", "+")}")),
             equalTo(Response(OK).body("false")),
         )
     }

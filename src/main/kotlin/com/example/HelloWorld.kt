@@ -22,6 +22,12 @@ val json = Jackson
 
 val rsvpRequestLens = Body.auto<RsvpRequest>().toLens()
 
+val guestList = listOf(
+    "Mickey Mouse",
+    "Minnie Mouse",
+    "Daffy Duck",
+)
+
 data class RsvpRequest(val name: String, val foodChoice: String)
 
 val app: HttpHandler = routes(
@@ -39,7 +45,7 @@ val app: HttpHandler = routes(
     "/invited" bind GET to {
         val name = Query.string().required("name")(it)
 
-        Response(OK).body((name == "Mickey Mouse").toString())
+        Response(OK).body((name in guestList).toString())
     },
 )
 
