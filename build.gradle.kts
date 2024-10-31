@@ -50,6 +50,7 @@ tasks {
     }
 }
 
+val junitVersion = "5.11.3"
 dependencies {
     implementation(platform("org.http4k:http4k-bom:5.32.4.0"))
     implementation(platform("org.http4k:http4k-connect-bom:5.24.1.0"))
@@ -57,8 +58,8 @@ dependencies {
     implementation("org.http4k:http4k-format-jackson")
     testImplementation("org.http4k:http4k-testing-approval")
     testImplementation("org.http4k:http4k-testing-hamkrest")
-    testImplementation("org.junit.jupiter:junit-jupiter-api:5.11.3")
-    testImplementation("org.junit.jupiter:junit-jupiter-engine:5.11.3")
-    testImplementation("org.junit.jupiter:junit-jupiter-params:5.11.3")
+    testImplementation("org.junit.jupiter:junit-jupiter-api:$junitVersion")
+    testImplementation("org.junit.jupiter:junit-jupiter-engine:$junitVersion")
+    testImplementation("org.junit.jupiter:junit-jupiter-params:$junitVersion")
 }
 
