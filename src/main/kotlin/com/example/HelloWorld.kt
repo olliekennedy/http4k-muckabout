@@ -11,8 +11,10 @@ import org.http4k.core.Response
 import org.http4k.core.Status.Companion.CREATED
 import org.http4k.core.Status.Companion.OK
 import org.http4k.core.then
+import org.http4k.filter.CorsPolicy.Companion.UnsafeGlobalPermissive
 import org.http4k.filter.DebuggingFilters.PrintRequest
 import org.http4k.filter.ResilienceFilters.RateLimit
+import org.http4k.filter.ServerFilters
 import org.http4k.format.Jackson
 import org.http4k.format.Jackson.auto
 import org.http4k.lens.Query
@@ -63,9 +65,14 @@ val app: HttpHandler = routes(
 )
 
 fun main() {
-    val printingApp: HttpHandler = PrintRequest().then(RateLimit()).then(app)
+    val printingApp: HttpHandler = wrappedApp()
 
     val server = printingApp.asServer(SunHttp(9000)).start()
 
     println("Server started on " + server.port())
 }
+
+fun wrappedApp() = PrintRequest()
+    .then(RateLimit())
+    .then(ServerFilters.Cors(policy = UnsafeGlobalPermissive))
+    .then(app)
