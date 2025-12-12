@@ -73,6 +73,6 @@ fun main() {
 }
 
 fun wrappedApp() = PrintRequest()
-    .then(RateLimit())
+    .then(RateLimit(rateLimiter))
     .then(ServerFilters.Cors(policy = UnsafeGlobalPermissive))
     .then(app)

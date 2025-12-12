@@ -1,5 +1,6 @@
 package com.example
 
+import io.github.resilience4j.ratelimiter.RateLimiterRegistry
 import org.http4k.core.Method.GET
 import org.http4k.core.Request
 import org.http4k.core.Status
@@ -12,7 +13,8 @@ class RateLimitTest {
 
     @Test
     fun `rate limit is enforced`() {
-        val limitedApp = RateLimit(rateLimiter).then(app)
+        val testRateLimiter = RateLimiterRegistry.of(rateLimiterConfig).rateLimiter("myRateLimiter")
+        val limitedApp = RateLimit(testRateLimiter).then(app)
 
         val request = Request(GET, "/ping").header("X-Forwarded-For", "127.0.0.1")
 
